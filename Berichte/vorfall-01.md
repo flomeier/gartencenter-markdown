@@ -1,50 +1,51 @@
-# Vorfall 01 – Bewässerung nach Regen
+# Vorfallbericht 01: Bewässerung nach Regen am 20. Oktober 2026
 
-Datum: 20. Oktober 2026 · Ort: Aussenbereich 1
-Anlass für [ADR-001](../entscheidungen/ADR-001.md)
+**Datum des Vorfalls:** 20. Oktober 2026, ca. 17:25–18:10 Uhr; Nachbeobachtung am 21. Oktober 2026 (morgens)
+**Ort:** Aussenbereich A1 des Gartencenters
+**Quellen:** Vorfallnotiz 01 (`03_Regenvorfall.md`) und Geräteprotokollauszug aus Controller C1
 
-## Beobachtung der Mitarbeiterin (Betriebsjournal)
+## 1. Beobachtungen und Aussagen der Mitarbeiterin
 
-- Am 20. Oktober regnete es von etwa 17:25 bis 17:45 Uhr im Aussenbereich. Eine Regenmenge wurde nicht gemessen.
-- Um 17:55 Uhr stand auf mehreren Topfoberflächen Wasser.
-- Auf einem privaten Wetterbildschirm (nicht mit C1 verbunden) war für die nächste Stunde ein weiterer Schauer angekündigt.
-- Deshalb hielt die Mitarbeiterin den automatischen Lauf um 18:00 Uhr für unnötig.
-- Um 18:03 Uhr sah sie an den Düsen der Düsengruppe 1 (D1) Wasser in Wurzelnähe der Pflanzen sprühen.
-- Beim Rundgang am folgenden Morgen waren einige der geprüften Töpfen noch auffällig nass.
-- Ihre Einschätzung in der Notiz: «Wir haben wahrscheinlich zu viel gegossen. Das kostet Wasser und kann den Pflanzen schaden.»
+- 17:25–17:45 Uhr: Regen im Aussenbereich beobachtet. Eine Regenmenge wurde **nicht gemessen**.
+- 17:55 Uhr: Auf mehreren Topfoberflächen steht Wasser.
+- Privater Wetterbildschirm der Mitarbeiterin: Für die nächste Stunde wurde ein weiterer Schauer angekündigt. Die Anzeige war **nicht mit C1 verbunden**.
+- 18:03 Uhr: An den Düsen der Düsengruppe D1 sprüht Wasser in Wurzelnähe der Pflanzen.
+- Folgender Morgen (21.10.): Einige der geprüften Töpfe sind noch auffällig nass.
+- Notiz der Mitarbeiterin: „Wir haben wahrscheinlich zu viel gegossen. Das kostet Wasser und kann den Pflanzen schaden.“
 
-## Geräteprotokoll von Controller 1 (C1)
+## 2. Geräteprotokollauszug (C1)
 
-Später aus C1 gelesener Protokollauszug:
+Unveränderter Auszug aus dem Controller C1:
 
 ```
 2026-10-20 18:00 AUTOMATISCH V1=OEFFNEN
 2026-10-20 18:10 AUTOMATISCH V1=SCHLIESSEN
 ```
 
-Der Auszug enthält Befehle an Ventil 1 (V1). Er enthält keine Wetterangaben und keine Messung der Feuchtigkeit in den Töpfen.
+Der Auszug enthält Befehle an Ventil V1. Er enthält keine Wetterangaben und keine Messung der Feuchtigkeit in den Töpfen.
 
-## Nachgewiesen oder vermutet?
+## 3. Schlussfolgerungen (mit Begründung)
 
-| Aussage                                          | Beleg                                                                                     |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Regen von ca. 17:25 bis 17:45 Uhr                | Nachgewiesen durch Augenzeugin (Menge nicht gemessen)                                     |
-| Wasser auf mehreren Topfoberflächen um 17:55 Uhr | Nachgewiesen durch Augenzeugin                                                            |
-| Automatischer Lauf 18:00–18:10 Uhr               | Nachgewiesen durch Geräteprotokoll (Befehle an V1)                                        |
-| Tatsächlicher Wasseraustritt an den Düsen        | Nachgewiesen durch Sichtbeobachtung um 18:03 Uhr (das Protokoll allein belegt dies nicht) |
-| Töpfe am Folgemorgen noch auffällig nass         | Nachgewiesen für die geprüften Töpfe; keine Aussage über alle Pflanzen                    |
-| «Zu viel gegossen»                               | Vermutung; Wassermenge wurde nicht untersucht                                             |
-| Pflanzenschaden                                  | Nicht untersucht, nicht nachgewiesen                                                      |
-| Angekündigter weiterer Schauer traf ein          | Nicht festgehalten, offen                                                                 |
+- Der Lauf um 18:00 Uhr wurde **automatisch** gestartet und nach 10 Minuten beendet: belegt durch den Protokollauszug (`AUTOMATISCH`, 18:00 `OEFFNEN`, 18:10 `SCHLIESSEN`).
+- Tatsächlicher Wasseraustritt an D1: belegt durch die Beobachtung um 18:03 Uhr (Sprühen in Wurzelnähe).
+- Der Lauf fand trotz Regen (17:25–17:45 Uhr) und stehendem Wasser (17:55 Uhr) statt, weil C1 zum damaligen Stand (12.10.2026) keine Wetterdaten verarbeitet – siehe [Systembeschreibung](../systembeschreibung.md), Kapitel 4.
+- Dass einzelne geprüfte Töpfe am nächsten Morgen auffällig nass waren, ist plausibel durch Regen plus Bewässerungslauf; gemessen wurde es nicht.
 
-## Schlussfolgerung
+## 4. Nachgewiesen vs. vermutet
 
-Das Zeitprogramm von C1 reagierte nicht auf den Regen: Trotz des Regens zwischen 17:25 und 17:45 Uhr und sichtbaren Pfützen auf den Töpfen führte C1 um 18:00 Uhr den geplanten Lauf regulär durch. Die Kombination aus Regen und automatischer Bewässerung führte bei den geprüften Töpfen zu anhaltender Nässe. Ob insgesamt zu viel gegossen wurde und ob Pflanzen geschädigt wurden, ist eine plausible, aber unbelegte Vermutung. Der Vorfall zeigt die Lücke des rein zeitgesteuerten Programms und ist der Anlass für die Wetterregel in ADR-001.
+| Aussage | Status |
+|:---|:---|
+| C1 hat um 18:00/18:10 automatisch OEFFNEN/SCHLIESSEN an V1 gesendet | **Nachgewiesen** (Geräteprotokoll) |
+| Wasser ist an den Düsen von D1 ausgetreten (18:03 Uhr) | **Nachgewiesen** (Beobachtung vor Ort) |
+| Regen 17:25–17:45 Uhr; stehendes Wasser 17:55 Uhr | Beobachtet, aber nicht gemessen |
+| „Zu viel gegossen“, Wasserverschwendung, möglicher Pflanzenschaden | Vermutung der Mitarbeiterin, nicht untersucht |
+| Ob der angekündigte weitere Schauer tatsächlich eintrat | Nicht festgehalten |
+| Ob alle Töpfe von A1 betroffen sind | Nicht untersucht (nur einzelne Töpfe geprüft) |
 
-## Offene Fragen
+## 5. Offene Fragen
 
-- Traf der angekündigte weitere Schauer tatsächlich ein?
-- Wie viel Wasser wurde insgesamt abgegeben (Regen plus Lauf)?
-- Sind Pflanzen durch die anhaltende Nässe geschädigt worden?
-- Wie verhielten sich die nicht geprüften Töpfe?
-- Waren alle Düsen der Düsengruppe 1 funktionsfähig?
+- Wie viel Regen fiel tatsächlich? (Keine Messung.)
+- Ist der angekündigte weitere Schauer eingetreten? (Nicht festgehalten.)
+- Wie nass sind die Töpfe insgesamt? (Nur einzelne Töpfe geprüft.)
+- Gibt es Schäden an den Pflanzen? (Nicht untersucht; weder Wassermenge noch Schaden wurden gemessen.)
+- Warum lief die Anlage trotz Regen? → Beantwortet durch die [Systembeschreibung](../systembeschreibung.md): keine Wetteranbindung bis 20.10.2026. Ab 21.10.2026 regelt [ADR-001](../entscheidungen/ADR-001.md), dass ein solcher Lauf ausfällt.
