@@ -13,14 +13,14 @@ Diese Beschreibung erklärt Aufbau, Betrieb und Grenzen der automatischen Bewäs
 
 ## 2. Bestandteile und Beteiligte
 
-| Kennung | Bestandteil | Aufgabe |
-|:---|:---|:---|
-| W1 | Wasseranschluss | Liefert das Wasser für den Aussenbereich A1. |
-| V1 | Elektrisch schaltbares Ventil | Öffnet oder schliesst den Wasserweg auf Befehl von C1. |
-| D1 | Düsengruppe (bodennah angeordnete Mikrosprühdüsen) | Sprüht Wasser auf das Substrat in der Nähe der Wurzeln; die Blätter werden nicht gezielt benetzt. |
-| C1 | Controller (Steuergerät) | Festes Zeitprogramm; sendet Öffnungs- und Schliessbefehle an V1; führt das Geräteprotokoll. Ab 21.10.2026 zusätzlich an den Wetterdienst M1 angebunden. |
-| M1 | Wetterdienst (ab 21.10.2026) | Liefert zwei getrennte Angaben für die Umgebung von A1: Regenbeobachtung der vergangenen Stunde und Schauerprognose für die kommende Stunde. Eine Angabe kann fehlen oder ungültig sein. |
-| Verkaufsteam / verantwortliche Person | Handtaste am Steuergerät C1 | Kann einen Lauf manuell beginnen und beenden; hält Anlass und Beobachtung im Betriebsjournal fest. |
+| Kennung                               | Bestandteil                                        | Aufgabe                                                                                                                                                                                  |
+|:------------------------------------- |:-------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| W1                                    | Wasseranschluss                                    | Liefert das Wasser für den Aussenbereich A1.                                                                                                                                             |
+| V1                                    | Elektrisch schaltbares Ventil                      | Öffnet oder schliesst den Wasserweg auf Befehl von C1.                                                                                                                                   |
+| D1                                    | Düsengruppe (bodennah angeordnete Mikrosprühdüsen) | Sprüht Wasser auf das Substrat in der Nähe der Wurzeln; die Blätter werden nicht gezielt benetzt.                                                                                        |
+| C1                                    | Controller (Steuergerät)                           | Festes Zeitprogramm; sendet Öffnungs- und Schliessbefehle an V1; führt das Geräteprotokoll. Ab 21.10.2026 zusätzlich an den Wetterdienst M1 angebunden.                                  |
+| M1                                    | Wetterdienst (ab 21.10.2026)                       | Liefert zwei getrennte Angaben für die Umgebung von A1: Regenbeobachtung der vergangenen Stunde und Schauerprognose für die kommende Stunde. Eine Angabe kann fehlen oder ungültig sein. |
+| Verkaufsteam / verantwortliche Person | Handtaste am Steuergerät C1                        | Kann einen Lauf manuell beginnen und beenden; hält Anlass und Beobachtung im Betriebsjournal fest.                                                                                       |
 
 Das Verkaufsteam ist am frühen Morgen und gegen Abend regelmässig vor Ort, kann den Aussenbereich A1 während des Tages aber nicht durchgehend beobachten.
 
@@ -34,23 +34,30 @@ Das Verkaufsteam ist am frühen Morgen und gegen Abend regelmässig vor Ort, kan
 
 ```mermaid
 flowchart LR
+    ZP["Zeitprogramm (automatisch)<br/>täglich 06:00 und 18:00 Uhr"]
+    MA["Mitarbeiterin (manuell)<br/>Handtaste am Steuergerät C1"]
+    M1["M1 · Wetterdienst (ab 21.10.2026)<br/>Angaben können fehlen oder ungültig sein"]
+    C1["C1 · Steuergerät<br/>prüft vor jedem geplanten Lauf<br/>die Wetterregel (ADR-001)"]
+    MERKER["Merker in C1<br/>Schauerprognose des letzten<br/>geplanten Termins<br/>(Vertrocknungsschutz)"]
     W1["W1 · Wasseranschluss"]
     V1["V1 · Ventil (elektrisch schaltbar)"]
     D1["D1 · Düsengruppe (bodennah, Mikrosprühdüsen)"]
     P["Rund 180 Topfpflanzen (Stauden, junge Sträucher)"]
-    C1["C1 · Steuergerät<br/>Zeitplan: 06:00 und 18:00 Uhr, jeweils 10 Minuten"]
-    GP["Geräteprotokoll<br/>Datum, Uhrzeit, automatisch / manuell,<br/>gesendete Befehle"]
-    MA["Mitarbeiterin<br/>Handtaste: starten / stoppen"]
+    GP["Geräteprotokoll<br/>Datum, Uhrzeit, Betriebsart, Befehle,<br/>Entscheidung samt Angaben und<br/>Prognose-Bewertung"]
     BJ["Betriebsjournal (papiergebunden)<br/>Beobachtungen von Hand"]
-    NOTE["Keine Wetter- oder Sensordaten.<br/>Das Geräteprotokoll misst keine Wassermenge."]
 
+    ZP -->|"Geplanter Termin erreicht"| C1
+    MA -.->|"Handtaste: Lauf starten / beenden<br/>(unabhängig von der Wetterregel)"| C1
+    MA -->|"Anlass und Beobachtung von Hand"| BJ
+    M1 -->|"Regenbeobachtung vergangene Stunde"| C1
+    M1 -->|"Schauerprognose kommende Stunde"| C1
+    C1 -->|"speichert aktuelle Schauerprognose"| MERKER
+    MERKER -->|"letzte Prognose «ja», aber kein Regen gefallen?<br/>(Prognose widerlegt → Lauf findet statt)"| C1
+    C1 -.->|"Regel trifft zu: Steuerbefehl<br/>öffnen / schliessen"| V1
+    C1 -->|"protokolliert"| GP
     W1 -->|"Wasserweg"| V1
     V1 -->|"Wasserweg"| D1
     D1 -->|"Wasser auf Substrat in Wurzelnähe"| P
-    C1 -.->|"Steuerbefehl: öffnen / schliessen"| V1
-    C1 -->|"protokolliert"| GP
-    MA -.->|"Handtaste am Steuergerät"| C1
-    MA -->|"Anlass und Beobachtung von Hand"| BJ
 ```
 
 Legende: Durchgezogene Pfeile = Wasserweg, gestrichelte Pfeile = Steuerbefehl.
@@ -90,9 +97,9 @@ Es gibt zwei klar getrennte Aufzeichnungen:
 
 ## 8. Änderungshistorie
 
-| Datum | Änderung |
-|:---|:---|
-| 12.10.2026 | Ausgangslage dokumentiert: reines Zeitprogramm ohne Wetterdaten. |
-| 20.10.2026 | Regenvorfall dokumentiert, siehe [berichte/vorfall-01.md](berichte/vorfall-01.md). |
+| Datum      | Änderung                                                                              |
+|:---------- |:------------------------------------------------------------------------------------- |
+| 12.10.2026 | Ausgangslage dokumentiert: reines Zeitprogramm ohne Wetterdaten.                      |
+| 20.10.2026 | Regenvorfall dokumentiert, siehe [berichte/vorfall-01.md](berichte/vorfall-01.md).    |
 | 21.10.2026 | Wetterregel gemäss [entscheidungen/ADR-001.md](entscheidungen/ADR-001.md) eingeführt. |
-| 04.12.2026 | Systembeschreibung auf den Wetterstand aktualisiert (dieses Dokument). |
+| 04.12.2026 | Systembeschreibung auf den Wetterstand aktualisiert (dieses Dokument).                |
