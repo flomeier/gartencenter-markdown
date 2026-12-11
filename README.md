@@ -21,7 +21,7 @@ Diese Dokumentation beschreibt die automatische Bewässerung des Aussenbereichs 
 | [systembeschreibung.md](systembeschreibung.md) | Ausführliche technische Beschreibung: Aufbau, Bestandteile, Wasserweg, Steuerung, Automatik und Handbetrieb, Protokolle, Daten und Grenzen. |
 | [berichte/vorfall-01.md](berichte/vorfall-01.md) | Regenvorfall vom 20.10.2026 mit unverändertem Geräteprotokollauszug, Schlussfolgerungen und offenen Fragen. |
 | [entscheidungen/ADR-001.md](entscheidungen/ADR-001.md) | Architekturentscheid (ADR) zur Wetterregel: Kontext, Möglichkeiten, Entscheid, Begründung, Folgen und Grenzen. |
-| [selbstkontrolle.md](selbstkontrolle.md) | Übersicht aller Selbstkontrollen aus dem Arbeitsauftrag mit Verweis auf die erfüllten Stellen. |
+
 
 Weitere Vorfallberichte werden später im Ordner `berichte/` abgelegt, weitere Architekturentscheide im Ordner `entscheidungen/`.
 
